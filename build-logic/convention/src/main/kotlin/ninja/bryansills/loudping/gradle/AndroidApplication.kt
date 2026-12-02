@@ -12,7 +12,12 @@ import org.gradle.kotlin.dsl.dependencies
 
 internal fun Project.configureAndroidApplication() {
   android<ApplicationExtension> {
-    compileSdk { version = release(libs.versions.android.compileSdk.toInt()) }
+    compileSdk {
+      version =
+        release(libs.versions.android.compileSdk.toInt()) {
+          minorApiLevel = libs.versions.android.compileMinorSdk.toInt()
+        }
+    }
 
     defaultConfig {
       minSdk = libs.versions.android.minSdk.toInt()
