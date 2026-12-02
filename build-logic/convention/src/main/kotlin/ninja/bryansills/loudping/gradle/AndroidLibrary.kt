@@ -17,7 +17,12 @@ internal fun Project.configureAndroidLibrary(shouldEnableKotlin: Boolean = true)
 
     namespace = loudPingNamespace
 
-    compileSdk { version = release(libs.versions.android.compileSdk.toInt()) }
+    compileSdk {
+      version =
+        release(libs.versions.android.compileSdk.toInt()) {
+          minorApiLevel = libs.versions.android.compileMinorSdk.toInt()
+        }
+    }
 
     defaultConfig {
       minSdk = libs.versions.android.minSdk.toInt()

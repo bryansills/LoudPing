@@ -14,7 +14,12 @@ internal fun KotlinMultiplatformAndroidLibraryTarget.configureAndroidMultiplatfo
 ) {
   namespace = project.loudPingNamespace
 
-  compileSdk = libs.versions.android.compileSdk.toInt()
+  compileSdk {
+    version =
+      release(libs.versions.android.compileSdk.toInt()) {
+        minorApiLevel = libs.versions.android.compileMinorSdk.toInt()
+      }
+  }
   minSdk = libs.versions.android.minSdk.toInt()
   enableCoreLibraryDesugaring = true
 
