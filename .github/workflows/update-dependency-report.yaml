@@ -27,7 +27,7 @@ jobs:
         continue-on-error: true
         run: ./gradlew dependencyGuard
 
-      - name: Generate new Dependency Guard baselines if verification failed and it's a PR
+      - name: Generate new Dependency Guard baselines if verification failed
         id: dependencyguard_baseline
         if: steps.dependencyguard_verify.outcome == 'failure'
         run: |
