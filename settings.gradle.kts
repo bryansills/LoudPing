@@ -18,7 +18,7 @@ plugins {
   val kotlinGradlePluginVersion = "2.4.21"
 
   id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-  id("com.autonomousapps.build-health") version "3.20.4"
+  id("com.autonomousapps.build-health") version "3.21.0"
   id("com.autonomousapps.dedebug") version "0.1"
   id("com.android.application") version androidGradlePluginVersion apply false
   id("com.android.library") version androidGradlePluginVersion apply false
