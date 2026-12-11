@@ -8,7 +8,7 @@ pluginManagement {
 
 plugins {
   val androidGradlePluginVersion = "9.5.3"
-  val kotlinGradlePluginVersion = "2.4.21"
+  val kotlinGradlePluginVersion = "2.5.0"
 
   id("com.android.lint") version androidGradlePluginVersion apply false
   id("org.jetbrains.kotlin.plugin.assignment") version kotlinGradlePluginVersion apply false
