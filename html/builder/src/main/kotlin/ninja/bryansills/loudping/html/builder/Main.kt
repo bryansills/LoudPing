@@ -7,6 +7,7 @@ import kotlinx.serialization.json.Json
 import ninja.bryansills.loudping.coroutines.launchBlocking
 import ninja.bryansills.loudping.html.callback.provideCallback
 import ninja.bryansills.loudping.html.core.DefaultProvidesHtmlScope
+import ninja.bryansills.loudping.html.core.provide404
 import ninja.bryansills.loudping.html.core.provideRoot
 import ninja.bryansills.loudping.html.digest.DefaultDigestBuilder
 import ninja.bryansills.loudping.html.digest.DefaultFeedItemBuilder
@@ -50,6 +51,7 @@ fun main() {
   mainScope.launchBlocking {
     with(provideHtmlScope) {
       provideRoot()
+      provide404()
       provideCallback()
       provideDigest(
         digestBuilder = digestBuilder,
