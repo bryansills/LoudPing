@@ -11,7 +11,7 @@ import okio.buffer
 
 fun ProvidesHtmlScope.provide404() {
   val htmlPageText = error404Page()
-  fileSystem.sink("callback/index.html".buildPath()).buffer().use { sink ->
+  fileSystem.sink("404.html".buildPath()).buffer().use { sink ->
     sink.writeUtf8(htmlPageText)
   }
 }
