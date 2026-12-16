@@ -27,7 +27,7 @@ private fun error404Page(): String = buildHtml {
     }
     link {
       rel = "stylesheet"
-      href = "assets/css/global.css"
+      href = "/assets/css/global.css"
     }
   }
   body(classes = "post flow") {
