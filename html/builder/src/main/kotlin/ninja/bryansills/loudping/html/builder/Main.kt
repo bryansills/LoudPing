@@ -18,7 +18,10 @@ import ninja.bryansills.loudping.html.digest.feeds
 import ninja.bryansills.loudping.html.digest.provideDigest
 import ninja.bryansills.loudping.time.RealTimeProvider
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import org.htmlunit.SilentCssErrorHandler
+import org.htmlunit.SilentIncorrectnessListener
 import org.htmlunit.WebClient
+import org.htmlunit.javascript.SilentJavaScriptErrorListener
 import retrofit2.Retrofit
 import retrofit2.converter.jaxb3.JaxbConverterFactory
 import retrofit2.create
@@ -33,7 +36,12 @@ fun main() {
       .addConverterFactory(JaxbConverterFactory.create())
       .build()
   val rssService = retrofit.create<RssService>()
-  val webClient = WebClient()
+  val webClient =
+    WebClient().apply {
+      cssErrorHandler = SilentCssErrorHandler()
+      incorrectnessListener = SilentIncorrectnessListener()
+      javaScriptErrorListener = SilentJavaScriptErrorListener()
+    }
   webClient.options.isThrowExceptionOnScriptError = false
   val readabilityService = DefaultReadabilityService(webClient = webClient, json = Json)
   val feedItemDataFetcher = DefaultFeedItemDataFetcher(readabilityService = readabilityService)
