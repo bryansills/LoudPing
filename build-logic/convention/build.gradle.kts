@@ -50,6 +50,11 @@ dependencies {
   compileOnly(libs.dependencyGuard.gradlePlugin)
   compileOnly(libs.dependencyAnalysis.gradlePlugin)
   compileOnly(libs.buildconfig.gradlePlugin)
+
+  // implementation is needed (instead of compileOnly) because DateTime is probably not on the
+  // Gradle runtime classpath (I think that is how it works. Don't sue me)
+  implementation(libs.kotlinx.datetime)
+
   lintChecks(libs.androidx.lint.gradle)
 }
 
@@ -108,6 +113,10 @@ gradlePlugin {
     register("publishing") {
       id = libs.plugins.loudping.publishing.get().pluginId
       implementationClass = "ninja.bryansills.loudping.gradle.plugin.PublishingConventionPlugin"
+    }
+    register("htmlpackaging") {
+      id = libs.plugins.loudping.htmlpackaging.get().pluginId
+      implementationClass = "ninja.bryansills.loudping.gradle.plugin.HtmlPackagingConventionPlugin"
     }
   }
 }

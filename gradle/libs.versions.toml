@@ -171,6 +171,7 @@ loudping-android-library-compose = { id = "loudping.android.library.compose" }
 loudping-android-library-java = { id = "loudping.android.library.java" }
 loudping-android-library-kotlin-plain = { id = "loudping.android.library.kotlin" }
 loudping-compose-screen = { id = "loudping.compose.screen" }
+loudping-htmlpackaging = { id = "loudping.htmlpackaging" }
 loudping-jvm = { id = "loudping.jvm" }
 loudping-mosaic = { id = "loudping.mosaic" }
 loudping-multiplatform-compose = { id = "loudping.multiplatform.compose" }
