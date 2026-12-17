@@ -99,6 +99,7 @@ eithernet-core = { module = "com.slack.eithernet:eithernet", version.ref = "eith
 eithernet-retrofit = { module = "com.slack.eithernet:eithernet-integration-retrofit", version.ref = "eithernet" }
 espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
 htmlunit = { module = "org.htmlunit:htmlunit", version = "5.9.0" }
+htmlunit-css = { module = "org.htmlunit:htmlunit-cssparser", version = "5.9.0" }
 junit = { module = "junit:junit", version.ref = "junit" }
 jaxb3Api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version = "4.0.6" }
 jaxb3Impl = { module = "com.sun.xml.bind:jaxb-impl", version = "4.0.9" }
