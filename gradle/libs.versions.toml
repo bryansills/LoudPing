@@ -99,6 +99,7 @@ eithernet-core = { module = "com.slack.eithernet:eithernet", version.ref = "eith
 eithernet-retrofit = { module = "com.slack.eithernet:eithernet-integration-retrofit", version.ref = "eithernet" }
 espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
 htmlunit = { module = "org.htmlunit:htmlunit", version = "5.9.0" }
+htmlunit-css = { module = "org.htmlunit:htmlunit-cssparser", version = "5.9.0" }
 junit = { module = "junit:junit", version.ref = "junit" }
 jaxb3Api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version = "4.0.6" }
 jaxb3Impl = { module = "com.sun.xml.bind:jaxb-impl", version = "4.0.9" }
@@ -171,6 +172,7 @@ loudping-android-library-compose = { id = "loudping.android.library.compose" }
 loudping-android-library-java = { id = "loudping.android.library.java" }
 loudping-android-library-kotlin-plain = { id = "loudping.android.library.kotlin" }
 loudping-compose-screen = { id = "loudping.compose.screen" }
+loudping-htmlpackaging = { id = "loudping.htmlpackaging" }
 loudping-jvm = { id = "loudping.jvm" }
 loudping-mosaic = { id = "loudping.mosaic" }
 loudping-multiplatform-compose = { id = "loudping.multiplatform.compose" }
