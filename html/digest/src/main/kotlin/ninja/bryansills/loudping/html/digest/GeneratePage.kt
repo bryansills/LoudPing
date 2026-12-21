@@ -9,6 +9,7 @@ import kotlinx.datetime.format.MonthNames
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.html.SUMMARY
+import kotlinx.html.a
 import kotlinx.html.body
 import kotlinx.html.details
 import kotlinx.html.h1
@@ -16,17 +17,21 @@ import kotlinx.html.h2
 import kotlinx.html.h3
 import kotlinx.html.h4
 import kotlinx.html.head
+import kotlinx.html.li
 import kotlinx.html.link
 import kotlinx.html.meta
 import kotlinx.html.summary
 import kotlinx.html.title
+import kotlinx.html.ul
 import kotlinx.html.unsafe
+import ninja.bryansills.loudping.html.core.PreviousDigest
 import ninja.bryansills.loudping.html.core.buildHtml
 import ninja.bryansills.loudping.html.core.commonHeadAttributes
 
 internal fun generateDigest(
   postingDate: Instant,
   allTheData: Map<Feed, List<FeedItem>>,
+  previousDigests: List<PreviousDigest>,
   timeZone: TimeZone = TimeZone.of("America/Chicago"),
 ) = buildHtml {
   val formattedDate = postingDate.toLocalDateTime(timeZone).format(headlineFormat)
@@ -57,6 +62,21 @@ internal fun generateDigest(
         }
       }
     }
+
+    if (previousDigests.isNotEmpty()) {
+      h2(classes = "previousDigests") { +"Previous digests" }
+      ul {
+        previousDigests
+          .sortedBy { it.timestamp }
+          .forEach { previousDigest ->
+            li {
+              a(href = previousDigest.url) {
+                +previousDigest.timestamp.toLocalDateTime(timeZone).format(previousDigestFormat)
+              }
+            }
+          }
+      }
+    }
   }
 }
 
@@ -67,6 +87,21 @@ val headlineFormat = LocalDateTime.Format {
   monthName(MonthNames.ENGLISH_FULL)
   char(' ')
   day()
+}
+
+val previousDigestFormat = LocalDateTime.Format {
+  dayOfWeek(DayOfWeekNames.ENGLISH_FULL)
+  chars(", ")
+  monthName(MonthNames.ENGLISH_FULL)
+  char(' ')
+  day()
+  chars(" (")
+  monthNumber()
+  char('/')
+  day()
+  char('/')
+  year()
+  char(')')
 }
 
 context(summary: SUMMARY)

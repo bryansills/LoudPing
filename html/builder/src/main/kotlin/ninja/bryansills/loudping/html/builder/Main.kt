@@ -51,7 +51,6 @@ fun main() {
     DefaultDigestBuilder(
       feedMetadataList = feeds,
       rssService = rssService,
-      timeProvider = timeProvider,
       feedItemDataFetcher = feedItemDataFetcher,
       feedItemBuilder = feedItemBuilder,
     )
@@ -61,9 +60,11 @@ fun main() {
       provideRoot()
       provide404()
       provideCallback()
+      val previousDigests = providePreviousDigests()
       provideDigest(
         digestBuilder = digestBuilder,
         timeProvider = timeProvider,
+        previousDigests = previousDigests,
       )
     }
   }

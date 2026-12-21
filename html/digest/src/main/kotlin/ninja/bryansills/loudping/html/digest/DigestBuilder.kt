@@ -1,31 +1,30 @@
 package ninja.bryansills.loudping.html.digest
 
-import kotlin.time.Duration.Companion.days
+import kotlin.time.Instant
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import ninja.bryansills.loudping.time.TimeProvider
 
 interface DigestBuilder {
-  suspend fun build(): Map<Feed, List<FeedItem>>
+  suspend fun build(cutoff: Instant): Map<Feed, List<FeedItem>>
+
+  val previousDigestsToShow: Int
 }
 
 class DefaultDigestBuilder(
   private val feedMetadataList: List<Feed>,
   private val rssService: RssService,
-  private val timeProvider: TimeProvider,
   private val feedItemDataFetcher: FeedItemDataFetcher,
   private val feedItemBuilder: FeedItemBuilder,
+  override val previousDigestsToShow: Int = 5,
 ) : DigestBuilder {
-  override suspend fun build(): Map<Feed, List<FeedItem>> {
+  override suspend fun build(cutoff: Instant): Map<Feed, List<FeedItem>> {
     val metadataAndData = rssService.getFeeds(feedMetadataList)
-    val today = timeProvider.now
-    val yesterday = today - 1.days
     val result =
       metadataAndData.entries.associate { (metadata, rssData) ->
         val rssItems = rssData?.items ?: listOf()
         val processedRssData =
           rssItems
-            .filter { it.pubDate > yesterday }
+            .filter { it.pubDate > cutoff }
             .associateWith { rssItem ->
               metadata.itemProcessingMethods.associateWith { method ->
                 feedItemDataFetcher.getData(itemUrl = rssItem.link, processingMethod = method)
