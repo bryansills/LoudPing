@@ -61,9 +61,11 @@ fun main() {
       provideRoot()
       provide404()
       provideCallback()
+      val previousDigests = providePreviousDigests()
       provideDigest(
         digestBuilder = digestBuilder,
         timeProvider = timeProvider,
+        previousDigests = previousDigests,
       )
     }
   }

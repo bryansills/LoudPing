@@ -36,6 +36,7 @@ class HtmlPackagingConventionPlugin : Plugin<Project> {
       destinationDir = target.layout.projectDirectory.dir("previousDigests").asFile
       rename { "$formattedCurrent.html" }
 
+      outputs.upToDateWhen { false }
       dependsOn(target.tasks.named("run"))
     }
 
@@ -47,6 +48,8 @@ class HtmlPackagingConventionPlugin : Plugin<Project> {
         } ?: emptyArray()
 
       delete = toBeDeleted.toSet()
+
+      outputs.upToDateWhen { false }
     }
 
     packageTask.configure {
