@@ -19,6 +19,7 @@ dependencies {
   implementation(libs.retrofit.jaxb3)
   implementation(libs.htmlunit)
   implementation(libs.htmlunit.css)
+  implementation(libs.kotlinx.datetime)
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.okio)
   implementation(libs.coroutines)

@@ -26,7 +26,11 @@ class DefaultProvidesHtmlScope(
  * the packaging of the HTML in code.
  */
 fun ProvidesHtmlScope.copyResource(source: Path, target: Path) {
-  resources.source(source).use { bytesIn ->
+  copyFile(source, target, resources)
+}
+
+fun ProvidesHtmlScope.copyFile(source: Path, target: Path, sourceFileSystem: FileSystem) {
+  sourceFileSystem.source(source).use { bytesIn ->
     fileSystem.sink(target).buffer().use { bytesOut -> bytesOut.writeAll(bytesIn) }
   }
 }

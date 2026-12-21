@@ -7,6 +7,8 @@ import ninja.bryansills.loudping.time.TimeProvider
 
 interface DigestBuilder {
   suspend fun build(): Map<Feed, List<FeedItem>>
+
+  val previousDigestsToShow: Int
 }
 
 class DefaultDigestBuilder(
@@ -15,6 +17,7 @@ class DefaultDigestBuilder(
   private val timeProvider: TimeProvider,
   private val feedItemDataFetcher: FeedItemDataFetcher,
   private val feedItemBuilder: FeedItemBuilder,
+  override val previousDigestsToShow: Int = 5,
 ) : DigestBuilder {
   override suspend fun build(): Map<Feed, List<FeedItem>> {
     val metadataAndData = rssService.getFeeds(feedMetadataList)
