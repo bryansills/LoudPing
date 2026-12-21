@@ -51,7 +51,6 @@ fun main() {
     DefaultDigestBuilder(
       feedMetadataList = feeds,
       rssService = rssService,
-      timeProvider = timeProvider,
       feedItemDataFetcher = feedItemDataFetcher,
       feedItemBuilder = feedItemBuilder,
     )
